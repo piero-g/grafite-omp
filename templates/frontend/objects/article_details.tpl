@@ -81,7 +81,7 @@
 	{/if}
 
 	<h1 class="page_title">
-		{$publication->getLocalizedTitle()|escape}
+		{$publication->getLocalizedTitle()|strip_unsafe_html}
 	</h1>
 
 	{if $publication->getLocalizedData('subtitle')}
