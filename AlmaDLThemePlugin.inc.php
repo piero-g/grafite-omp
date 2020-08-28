@@ -25,6 +25,8 @@ class AlmaDLThemePlugin extends ThemePlugin {
 		$this->setParent('defaultthemeplugin');
 		/* load additional style */
 		$this->modifyStyle('stylesheet', array('addLess' => array('styles/almadlidentity.less')));
+		/* load additional js */
+		$this->addScript('almadldefault', 'js/expand.js');
 	}
 
 	/**

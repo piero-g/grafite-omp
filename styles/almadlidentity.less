@@ -3,7 +3,32 @@
 //
 // You can also add additional CSS style rules if desired.
 
-// Make all border colors transparent
 @bg-shade: #999999;
 @primary: #a63642;
 @primary-lift: #575756;
+
+// Expandable elements (button + expandable div)
+.button_exp {
+	color: @primary;
+	cursor: pointer;
+	&:hover {
+		color: @primary-lift;
+	}
+}
+.expandable {
+	display: none;
+}
+
+// Author bios
+.author_bio {
+	font-size: 13px;
+	line-height: 18px;
+	margin-bottom: 1.5em;
+	& p {
+		line-height: 18px;
+		margin: 10px 0;
+	}
+}
+.authors .button_exp i {
+	margin-left: 1em;
+}

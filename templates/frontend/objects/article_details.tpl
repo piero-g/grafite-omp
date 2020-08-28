@@ -99,9 +99,15 @@
 					<ul class="authors">
 					{foreach from=$publication->getData('authors') item=author}
 						<li>
-							<span class="name">
-								{$author->getFullName()|escape}
-							</span>
+							{if $author->getLocalizedData('biography')}
+								<span class="name button_exp" id="button-{$author->getFullName()|escape|lower|replace:" ":""}" aria-label="Click to expand author biography">
+									{$author->getFullName()|escape} <i class="fa fa-user-plus" aria-hidden="true"></i>
+								</span>
+							{else}
+								<span class="name">
+									{$author->getFullName()|escape}
+								</span>
+							{/if}
 							{if $author->getLocalizedData('affiliation')}
 								<span class="affiliation">
 									{$author->getLocalizedData('affiliation')|escape}
@@ -114,6 +120,11 @@
 										{$author->getData('orcid')|escape}
 									</a>
 								</span>
+							{/if}
+							{if $author->getLocalizedData('biography')}
+								<div class="author_bio expandable" id="exp-{$author->getFullName()|escape|lower|replace:" ":""}">
+									{$author->getLocalizedData('biography')|strip_unsafe_html}
+								</div>
 							{/if}
 						</li>
 					{/foreach}
@@ -167,43 +178,6 @@
 			{/if}
 
 			{call_hook name="Templates::Article::Main"}
-
-			{* Author biographies *}
-			{assign var="hasBiographies" value=0}
-			{foreach from=$publication->getData('authors') item=author}
-				{if $author->getLocalizedData('biography')}
-					{assign var="hasBiographies" value=$hasBiographies+1}
-				{/if}
-			{/foreach}
-			{if $hasBiographies}
-				<section class="item author_bios">
-					<h2 class="label">
-						{if $hasBiographies > 1}
-							{translate key="submission.authorBiographies"}
-						{else}
-							{translate key="submission.authorBiography"}
-						{/if}
-					</h2>
-					{foreach from=$publication->getData('authors') item=author}
-						{if $author->getLocalizedData('biography')}
-							<section class="sub_item">
-								<h3 class="label">
-									{if $author->getLocalizedData('affiliation')}
-										{capture assign="authorName"}{$author->getFullName()|escape}{/capture}
-										{capture assign="authorAffiliation"}<span class="affiliation">{$author->getLocalizedData('affiliation')|escape}</span>{/capture}
-										{translate key="submission.authorWithAffiliation" name=$authorName affiliation=$authorAffiliation}
-									{else}
-										{$author->getFullName()|escape}
-									{/if}
-								</h3>
-								<div class="value">
-									{$author->getLocalizedData('biography')|strip_unsafe_html}
-								</div>
-							</section>
-						{/if}
-					{/foreach}
-				</section>
-			{/if}
 
 			{* References *}
 			{if $parsedCitations || $publication->getData('citationsRaw')}
