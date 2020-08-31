@@ -100,7 +100,7 @@
 					{foreach from=$publication->getData('authors') item=author}
 						<li>
 							{if $author->getLocalizedData('biography')}
-								<span class="name button_exp" id="button-{$author->getFullName()|escape|lower|replace:" ":""}" aria-label="Click to expand author biography">
+								<span class="name button_exp" id="button-{$author->getFullName()|escape|lower|regex_replace:"/[^a-z0-9s]/":""}" aria-label="Click to expand author biography" tabindex="0">
 									{$author->getFullName()|escape} <i class="fa fa-user-plus" aria-hidden="true"></i>
 								</span>
 							{else}
@@ -122,7 +122,7 @@
 								</span>
 							{/if}
 							{if $author->getLocalizedData('biography')}
-								<div class="author_bio expandable" id="exp-{$author->getFullName()|escape|lower|replace:" ":""}">
+								<div class="author_bio expandable" id="exp-{$author->getFullName()|escape|lower|regex_replace:"/[^a-z0-9s]/":""}">
 									{$author->getLocalizedData('biography')|strip_unsafe_html}
 								</div>
 							{/if}
