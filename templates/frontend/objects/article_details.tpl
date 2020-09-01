@@ -417,8 +417,12 @@
 								{/if}
 							</a>
 						{/if}
+						{if $currentContext->getLocalizedData('licenseTerms')}
+							<!-- link to journal copyright policy -->
+						{/if}
+					{else}
+						{$currentContext->getLocalizedData('licenseTerms')}
 					{/if}
-					{$currentContext->getLocalizedData('licenseTerms')}
 				</div>
 			{/if}
 
