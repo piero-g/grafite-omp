@@ -6,6 +6,7 @@
 @bg-shade: #999999;
 @primary: #a63642;
 @primary-lift: #575756;
+@sestuple: @base * 6;
 
 // Expandable elements (button + expandable div)
 .button_exp {
@@ -38,5 +39,31 @@
 	a:hover,
 	a:focus {
 		color: @text-bg-base;
+	}
+}
+
+// HEADER (image)
+// this should allow for bigger headings
+@nav-menu-height: @sestuple;
+// 992px
+@media (min-width: @screen-desktop) {
+	.pkp_site_name .is_img {
+		padding-top: 15px;
+		padding-bottom: 20px;
+
+		img {
+			max-height: 110px;
+		}
+	}
+}
+// 1200px
+@media (min-width: @screen-lg-desktop) {
+	.pkp_site_name .is_img {
+		padding-top: 20px;
+		padding-bottom: 25px;
+
+		img {
+			max-height: 140px;
+		}
 	}
 }
