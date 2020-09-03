@@ -421,6 +421,9 @@
 							<!-- link to journal copyright policy -->
 						{/if}
 					{else}
+						{if $publication->getLocalizedData('copyrightHolder')}
+							<p>{translate key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}</p>
+						{/if}
 						{$currentContext->getLocalizedData('licenseTerms')}
 					{/if}
 				</div>
