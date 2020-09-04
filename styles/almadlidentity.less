@@ -7,6 +7,7 @@
 @primary: #782629; // #a63642;
 @primary-lift: #575756;
 @sestuple: @base * 6;
+@minimal-borders: true;
 
 // Expandable elements (button + expandable div)
 .button_exp {
@@ -64,6 +65,54 @@
 
 		img {
 			max-height: 140px;
+		}
+	}
+}
+
+// BORDERS
+& when (@minimal-borders = true) {
+	// vertical borders in main body
+	.pkp_structure_main {
+			&:before,
+			&:after {
+				background: @bg;
+			}
+	}
+	.pkp_page_index .additional_content {
+		border-top: 0;
+	}
+	@media(min-width: @screen-tablet) {
+		// vertical separator in announcements box in home
+		.pkp_page_index {
+			.cmp_announcements {
+				> .obj_announcement_summary {
+					// Right border
+					&:before {
+						border-left: 1px solid @bg;
+					}
+				}
+				.more {
+					// Left border
+					&:before {
+						border-left: 1px solid @bg;
+					}
+				}
+			}
+		}
+		// separators in article page:
+		.obj_article_details {
+			// details column
+			.entry_details {
+				border-left: 1px solid @bg;
+			}
+			// main entry box
+			.main_entry {
+				border-right: 1px solid @bg;
+			}
+			// closing border
+			.row {
+				border-bottom: 0;
+			}
 		}
 	}
 }
