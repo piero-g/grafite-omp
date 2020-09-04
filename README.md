@@ -9,6 +9,9 @@ Tema child del tema di default, applica alcuni correttivi e personalizzazioni.
   - manca fix in How to cite: da gestire via plugin;
   - manca fix in embedded metadata + feed (non via tema);
 - authorBio sotto a nome autore e js per gestire espansione
+- stile:
+  - testata se immagine
+  - rimozione bordi verticali dalle varie cornici
 
 ## ToDo
 
@@ -18,9 +21,11 @@ Tema child del tema di default, applica alcuni correttivi e personalizzazioni.
   - editorial team (su html predefinito)
   - policies con TOC (su html predefinito)
   - è possibile migliorare la visuale ad alte risoluzioni?
-  - stile testata (padding!)
-- sistemazioni backend
+  - stile testata (padding!) se testuale
+- sistemazioni backend:
+  - esposizione ruolo per nascondere funzioni
+  - background logo
 - valutare se inserire font in opzioni
-- icone aggiuntive?
+- icone aggiuntive (cfr appunti k)
 - classi dove mancano (navbar)
-- bottoni condivisione social
+- ~~bottoni condivisione social~~ (via plugin)
