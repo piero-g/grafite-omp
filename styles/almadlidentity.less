@@ -116,3 +116,36 @@
 		}
 	}
 }
+
+// FOOTER
+.pkp_structure_footer {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
+.pkp_footer_content {
+	width: 100%;
+}
+.pkp_brand_footer {
+	margin-left: 5em;
+	display: flex;
+	align-items: flex-end;
+}
+.foot-title {
+	font-weight: bold;
+	padding-bottom: 7px;
+}
+.foot-almadl {
+	margin-top: 2em;
+}
+.foot-journals {
+	padding-top: 1em;
+}
+@media (min-width: @screen-tablet) {
+	.pkp_structure_footer {
+		flex-direction: row;
+	}
+	.pkp_footer_content {
+		width: 65%;
+	}
+}
