@@ -8,6 +8,7 @@
 @primary-lift: #575756;
 @sestuple: @base * 6;
 @minimal-borders: true;
+@icons-light: fadeout(@text-light, 20%);
 
 // Expandable elements (button + expandable div)
 .button_exp {
@@ -147,5 +148,39 @@
 	}
 	.pkp_footer_content {
 		width: 65%;
+	}
+}
+
+// ADDITIONAL ICONS
+// sidebar feed blocks
+.block_announcement_feed, .block_web_feed {
+	h2.title {
+		&:before {
+			.fa();
+			content: @fa-var-rss; // f09e
+			margin-right: 0.5em;
+			color: @icon-light;
+		}
+	}
+}
+// sidebar language block
+.block_language {
+	h2.title {
+		&:before {
+			.fa();
+			content: @fa-var-globe; // f0ac
+			margin-right: 0.5em;
+			color: @icon-light;
+		}
+	}
+}
+// user icons
+.pkp_navigation_user>li:first-child {
+	@media (min-width: @screen-desktop) {
+		>a:before {
+			.fa();
+			content: @fa-var-user; // f007
+			padding-right: 5px;
+		}
 	}
 }
