@@ -23,10 +23,15 @@ class AlmaDLThemePlugin extends ThemePlugin {
 	 */
 	public function init() {
 		$this->setParent('defaultthemeplugin');
+
 		/* load additional style */
 		$this->modifyStyle('stylesheet', array('addLess' => array('styles/almadlidentity.less')));
+
 		/* load additional js */
 		$this->addScript('almadldefault', 'js/expand.js');
+		
+		/* load style in HTML galleys */
+		$this->addStyle('htmlGalley', 'styles/htmlgalley.less', array('contexts' => 'htmlGalley'));
 	}
 
 	/**
