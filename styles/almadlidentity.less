@@ -8,7 +8,8 @@
 @primary-lift: #575756;
 @sestuple: @base * 6;
 @minimal-borders: true;
-@icons-light: fadeout(@text-light, 20%);
+@icon-light: fadeout(@text-light, 20%);
+@announcements-box: true;
 
 // Expandable elements (button + expandable div)
 .button_exp {
@@ -115,6 +116,33 @@
 				border-bottom: 0;
 			}
 		}
+	}
+}
+// ANNOUNCEMENTS BOX
+//fix "read more" separation
+.obj_announcement_summary .read_more {
+	padding-left: 7px;
+}
+& when (@announcements-box = true) {
+	.pkp_page_index {
+		.cmp_announcements {
+			// remove horizontal separator in announcements box in home
+			border-top: 0;
+			border-bottom: 0;
+
+			// background
+			> .obj_announcement_summary {
+				background: @bg-shade;
+			}
+
+			// more announcements
+			.more .obj_announcement_summary {
+				border-right: 7px solid @bg-shade;
+			}
+		}
+	}
+	.obj_announcement_summary .date::before {
+		color: darken(@bg-shade, 10%);
 	}
 }
 
