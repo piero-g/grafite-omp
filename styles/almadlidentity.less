@@ -119,6 +119,9 @@
 	}
 }
 // ANNOUNCEMENTS BOX
+.pkp_page_index .cmp_announcements {
+	padding-top: 20px;
+}
 //fix "read more" separation
 .obj_announcement_summary .read_more {
 	padding-left: 7px;
@@ -142,7 +145,7 @@
 		}
 	}
 	.obj_announcement_summary .date::before {
-		color: darken(@bg-shade, 10%);
+		color: darken(@bg-shade, 20%);
 	}
 }
 
@@ -209,6 +212,20 @@
 			.fa();
 			content: @fa-var-user; // f007
 			padding-right: 5px;
+		}
+	}
+}
+
+// TABLE of CONTENTS
+@media (min-width: @screen-desktop) {
+	.obj_issue_toc {
+		.galleys,
+		.section {
+			margin-top: 0;
+			margin-bottom: 0;
+		}
+		.sections:not(:first-child) {
+			margin-top: 30px;
 		}
 	}
 }
