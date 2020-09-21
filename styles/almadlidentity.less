@@ -118,10 +118,17 @@
 		}
 	}
 }
-// ANNOUNCEMENTS BOX
-.pkp_page_index .cmp_announcements {
-	padding-top: 20px;
+// HOMEPAGE
+.pkp_page_index {
+	.additional_content {
+		padding-left: 0;
+	}
+	// Announcements box
+	.cmp_announcements {
+		padding-top: 20px;
+	}
 }
+// ANNOUNCEMENTS BOX
 //fix "read more" separation
 .obj_announcement_summary .read_more {
 	padding-left: 7px;
@@ -217,12 +224,31 @@
 }
 
 // TABLE of CONTENTS
+// in home
+.pkp_page_index .current_issue {
+	.current_issue_title {
+		margin: 25px 0;
+	}
+}
+.obj_issue_toc .published {
+	margin: 0;
+}
+.obj_article_summary > .title {
+	// normal font for articles in TOC
+	font-family: @font;
+	font-weight: 400;
+}
 @media (min-width: @screen-desktop) {
 	.obj_issue_toc {
 		.galleys,
 		.section {
 			margin-top: 0;
 			margin-bottom: 0;
+			padding-top: 0;
+
+			&:before {
+				top: 15px;
+			}
 		}
 		.sections:not(:first-child) {
 			margin-top: 30px;
