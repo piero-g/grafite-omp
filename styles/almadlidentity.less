@@ -122,10 +122,12 @@
 .pkp_page_index {
 	.additional_content {
 		padding-left: 0;
+		padding-bottom: 15px;
 	}
 	// Announcements box
 	.cmp_announcements {
 		padding-top: 20px;
+		padding-bottom: 15px;
 	}
 }
 // ANNOUNCEMENTS BOX
@@ -268,4 +270,17 @@
 		// default is 25%, this is a safer value
 		max-width: 22%;
 	}
+}
+
+// FONT SIZES ADJUSTMENTS
+.pkp_structure_main .current_issue {
+	h2 {
+		font-size: @font-header; // default @font-lead;
+		line-height: @line-header;// default @line-lead;
+	}
+	.current_issue_title {
+		font-size: @font-lead; // default @font-base;
+		line-height: @line-lead;// default @line-base;
+	}
+
 }
