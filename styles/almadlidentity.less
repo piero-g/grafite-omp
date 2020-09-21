@@ -229,3 +229,17 @@
 		}
 	}
 }
+// Issue/Article cover
+.obj_issue_toc .cover,
+.obj_issue_summary .cover,
+.cover_image {
+	img {
+		border: 1px solid @text-light;
+	}
+}
+@media (min-width: @screen-tablet) {
+	.obj_issue_summary .cover {
+		// default is 25%, this is a safer value
+		max-width: 22%;
+	}
+}
