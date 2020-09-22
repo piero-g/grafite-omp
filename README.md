@@ -12,6 +12,9 @@ Tema child del tema di default, applica alcuni correttivi e personalizzazioni.
 - stile:
   - testata se immagine
   - rimozione bordi verticali dalle varie cornici
+  - icone aggiuntive (cfr appunti k)
+  - ottimizzazione copertine (dimensione e cornice)
+  - spaziature e revisione dimensione font
 
 ## ToDo
 
@@ -26,6 +29,5 @@ Tema child del tema di default, applica alcuni correttivi e personalizzazioni.
   - esposizione ruolo per nascondere funzioni
   - background logo
 - valutare se inserire font in opzioni
-- icone aggiuntive (cfr appunti k)
 - classi dove mancano (navbar)
 - ~~bottoni condivisione social~~ (via plugin)
