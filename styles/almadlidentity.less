@@ -46,6 +46,32 @@
 }
 
 // HEADER (image)
+.pkp_site_name  {
+	// more height in small screens
+	height: 60px;
+	@media (min-width: @screen-phone) {
+		height: auto;
+	}
+	.is_img {
+		// better behaviour in small screens
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		@media (min-width: @screen-phone) {
+			position: relative;
+			top: auto;
+			transform: none;
+		}
+
+		// more height in small screens
+		padding-top: 2px;
+		padding-bottom: 2px;
+
+		img {
+			max-height: 56px;
+		}
+	}
+}
 // this should allow for bigger headings
 @nav-menu-height: @sestuple;
 // 992px
@@ -121,7 +147,7 @@
 // HOMEPAGE
 .pkp_page_index {
 	.additional_content {
-		padding-left: 0;
+		padding-left: 2px;
 		padding-bottom: 15px;
 	}
 	// Announcements box
@@ -132,29 +158,31 @@
 }
 // ANNOUNCEMENTS BOX
 //fix "read more" separation
-.obj_announcement_summary .read_more {
-	padding-left: 7px;
-}
-& when (@announcements-box = true) {
-	.pkp_page_index {
-		.cmp_announcements {
-			// remove horizontal separator in announcements box in home
-			border-top: 0;
-			border-bottom: 0;
+.obj_announcement_summary {
+	.read_more {
+		padding-left: 7px;
+	}
+	& when (@announcements-box = true) {
+		.pkp_page_index {
+			.cmp_announcements {
+				// remove horizontal separator in announcements box in home
+				border-top: 0;
+				border-bottom: 0;
 
-			// background
-			> .obj_announcement_summary {
-				background: @bg-shade;
-			}
+				// background
+				> .obj_announcement_summary {
+					background: @bg-shade;
+				}
 
-			// more announcements
-			.more .obj_announcement_summary {
-				border-right: 7px solid @bg-shade;
+				// more announcements
+				.more .obj_announcement_summary {
+					border-right: 7px solid @bg-shade;
+				}
 			}
 		}
-	}
-	.obj_announcement_summary .date::before {
-		color: darken(@bg-shade, 20%);
+		.obj_announcement_summary .date::before {
+			color: darken(@bg-shade, 20%);
+		}
 	}
 }
 
