@@ -110,7 +110,7 @@
 	{* Articles *}
 	<div class="sections">
 	{foreach name=sections from=$publishedSubmissions item=section}
-		<div class="section{if $section.title}{elseif} no_title{/if}">
+		<div class="section{if $section.title}{else} no_title{/if}">
 		{if $section.articles}
 			{if $section.title}
 				<{$heading}>
