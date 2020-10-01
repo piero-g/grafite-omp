@@ -1,4 +1,24 @@
-article {
-  // do you appear? you do appear!
-  background-color: #f2f2f2 !important;
+@primary: #782629; // #a63642;
+@primary-lift: #575756;
+
+body {
+  background-color: #f2f2f2;
+  font-family: sans-serif;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: serif;
+}
+a {
+  color: darken(@primary, 10%);
+  text-decoration: none;
+  &:hover,
+  &:focus {
+    color: @primary-lift;
+    text-decoration: underline;
+  }
 }
