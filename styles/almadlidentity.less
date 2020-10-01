@@ -255,6 +255,10 @@
 		.sections:not(:first-child) {
 			margin-top: 30px;
 		}
+		// position the line if section has no display-title
+		.no_title.section:before {
+			top: -20px;
+		}
 	}
 }
 // Issue/Article cover
