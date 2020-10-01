@@ -11,6 +11,13 @@
 @icon-light: fadeout(@text-light, 20%);
 @announcements-box: true;
 
+//Fonts
+@font-sml:               (@font-base - 1); // default: 13px
+@font-base:              14px; // default: 14px
+@font-bump:              (@font-base + 2); // default: 16px
+@font-lead:              (@font-bump + 2); // default: 18px
+@font-header:            ceil((@font-lead / 3) * 4); // default: 24px
+
 // Expandable elements (button + expandable div)
 .button_exp {
 	color: @primary;
