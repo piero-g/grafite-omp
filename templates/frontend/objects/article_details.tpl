@@ -101,7 +101,7 @@
 						<li>
 							{if $author->getLocalizedData('biography')}
 								<span class="name button_exp" id="button-{$author->getFullName()|escape|lower|regex_replace:"/[^a-z0-9s]/":""}" aria-label="Click to expand author biography" tabindex="0">
-									{$author->getFullName()|escape} <i class="fa fa-user-plus" aria-hidden="true"></i>
+									{$author->getFullName()|escape} <i class="fa fa-info-circle" aria-hidden="true"></i>
 								</span>
 							{else}
 								<span class="name">
