@@ -1,0 +1,12 @@
+// TEST: clear background for journal logo
+// @bg and @bg-light = #eaedee
+// if loading with "addStyle" you have to specify all the variables
+@bg: #eaedee;
+.pkp_structure_head .pkp_navigation .pkp_site_name {
+  background: @bg;
+}
+
+// we don't have any classes!
+.pkp_navigation_primary li:nth-child(5) {
+  display: none;
+}

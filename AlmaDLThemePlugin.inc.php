@@ -29,9 +29,15 @@ class AlmaDLThemePlugin extends ThemePlugin {
 
 		/* load additional js */
 		$this->addScript('almadldefault', 'js/expand.js');
-		
+
 		/* load style in HTML galleys */
 		$this->addStyle('htmlGalley', 'styles/htmlgalley.less', array('contexts' => 'htmlGalley'));
+
+		/* load additional style in backend */
+		//$this->modifyStyle('pkpLib', array('addLess' => array('styles/backend.less'))); this won't work, apparently
+		$this->addStyle('backend', 'styles/backend.less', array('contexts' => 'backend'));
+		/* load warning script in backend */
+		$this->addScript('backend', 'js/warning.js', array('contexts' => 'backend'));
 	}
 
 	/**
