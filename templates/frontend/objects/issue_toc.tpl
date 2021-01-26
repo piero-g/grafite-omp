@@ -28,7 +28,7 @@
 {elseif $heading == "h5"}
 	{assign var="articleHeading" value="h6"}
 {/if}
-<div class="obj_issue_toc">
+<div class="obj_issue_toc issue_{$issue->getBestIssueId()|escape}">
 
 	{* Indicate if this is only a preview *}
 	{if !$issue->getPublished()}
@@ -110,7 +110,7 @@
 	{* Articles *}
 	<div class="sections">
 	{foreach name=sections from=$publishedSubmissions item=section}
-		<div class="section{if $section.title}{else} no_title{/if}">
+		<div class="section{if $section.title} sec_{$section.title|escape|lower|regex_replace:"/[^a-z0-9s]/":""}{else} sec_no_title{/if}">
 		{if $section.articles}
 			{if $section.title}
 				<{$heading}>
