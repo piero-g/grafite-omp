@@ -97,10 +97,10 @@
 				<section class="item authors">
 					<h2 class="pkp_screen_reader">{translate key="article.authors"}</h2>
 					<ul class="authors">
-					{foreach from=$publication->getData('authors') item=author}
+					{foreach from=$publication->getData('authors') item=author key=authorId}
 						<li>
 							{if $author->getLocalizedData('biography')}
-								<span class="name button_exp" id="button-{$author->getFullName()|escape|lower|regex_replace:"/[^a-z0-9s]/":""}" aria-label="Click to expand author biography" tabindex="0">
+								<span class="name button_exp" id="button-{$authorId|escape}" aria-label="Click to expand author biography" tabindex="0">
 									{$author->getFullName()|escape} <i class="fa fa-info-circle" aria-hidden="true"></i>
 								</span>
 							{else}
@@ -122,7 +122,7 @@
 								</span>
 							{/if}
 							{if $author->getLocalizedData('biography')}
-								<div class="author_bio expandable" id="exp-{$author->getFullName()|escape|lower|regex_replace:"/[^a-z0-9s]/":""}">
+								<div class="author_bio expandable" id="exp-{$authorId|escape}">
 									{$author->getLocalizedData('biography')|strip_unsafe_html}
 								</div>
 							{/if}
