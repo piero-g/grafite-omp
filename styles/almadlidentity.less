@@ -17,6 +17,13 @@
 @font-bump:              (@font-base + 2); // default: 16px
 @font-lead:              (@font-bump + 2); // default: 18px
 @font-header:            ceil((@font-lead / 3) * 4); // default: 24px
+// Baseline
+@line-sml:               (@font-base - 4) * 2; // was @double
+@line-base:              (@font-base - 4) * 2; // was @double
+@line-base-large:        @line-base + 5; // large blocks of text
+@line-bump:              (@font-base - 4) * 2; // was @double
+@line-lead:              (@font-base - 4) * 3; // was @triple;
+@line-header:            (@font-base - 4) * 3; // was @triple;
 
 // Expandable elements (button + expandable div)
 .button_exp {
