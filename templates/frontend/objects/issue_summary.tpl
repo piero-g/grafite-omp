@@ -25,17 +25,13 @@
 
 	<h2>
 		<a class="title" href="{url op="view" path=$issue->getBestIssueId()}">
+			{if $issueSeries}
+				<div class="issue_series">{$issueSeries|escape}</div>
+			{/if}
 			{if $issueTitle}
-				{$issueTitle|escape}
-			{else}
-				{$issueSeries|escape}
+				<div class="issue_title">{$issueTitle|escape}</div>
 			{/if}
 		</a>
-		{if $issueTitle && $issueSeries}
-			<div class="series">
-				{$issueSeries|escape}
-			</div>
-		{/if}
 	</h2>
 
 	<div class="description">
