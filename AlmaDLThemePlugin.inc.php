@@ -108,7 +108,7 @@ class AlmaDLThemePlugin extends ThemePlugin {
 		//$this->modifyStyle('pkpLib', array('addLess' => array('styles/backend.less'))); this won't work, apparently
 		$this->addStyle('backend', 'styles/backend.less', array('contexts' => 'backend'));
 		/* load warning script in backend */
-		$this->addScript('backend', 'js/warning.js', array('contexts' => 'backend'));
+		//$this->addScript('backend', 'js/warning.js', array('contexts' => 'backend'));
 	}
 
 	/**

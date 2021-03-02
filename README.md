@@ -1,33 +1,27 @@
-# Tema di default per le riviste AlmaDL Journals
+# Default theme for AlmaDL Journals -- OJS3
 
-Tema child del tema di default, applica alcuni correttivi e personalizzazioni.
+Child of the default theme, it carries a few adjustments and customization.
 
-## Modifiche
+## Main features
 
-- additionalHomeContents in alto (posizione di default in OJS2)
-- resa (o strip quando opportuno) degli HTML nei titoli
-  - manca fix in How to cite: da gestire via plugin;
-  - manca fix in embedded metadata + feed (non via tema);
-- authorBio sotto a nome autore e js per gestire espansione
-- stile:
-  - testata se immagine
-  - rimozione bordi verticali dalle varie cornici
-  - icone aggiuntive (cfr appunti k)
-  - ottimizzazione copertine (dimensione e cornice)
-  - spaziature e revisione dimensione font
-
-## ToDo
-
-- stile:
-  - bg-shade dovrebbe essere usato solo per le ancore, non per background in footer e in menu (altro colore più chiaro, basato su bg-shade)
-  - footer generale (su html predefinito)
-  - editorial team (su html predefinito)
-  - policies con TOC (su html predefinito)
-  - è possibile migliorare la visuale ad alte risoluzioni?
-  - stile testata (padding!) se testuale
-- sistemazioni backend:
-  - esposizione ruolo per nascondere funzioni
-  - background logo
-- valutare se inserire font in opzioni
-- classi dove mancano (navbar)
-- ~~bottoni condivisione social~~ (via plugin)
+- AdditionalHomeContent in its former position (OJS2)
+- add classes to issue TOC to allow more customization to each issue
+- (a rudimental) solution to show a warning into the editorial backend
+- new theme option: adjust base font size
+- render html in titles on article page (temporary solution)
+- move author bios inside authors list, with an expandable div
+- show copyright policy in article only if there is no article level copyright info
+- issue summary: issue series does not get demoted if issue title is available
+- htmlGalley: load basic style for articles in html
+- frontend stylesheet:
+  - default AlmaDL colors
+  - bigger heading img in desktop view
+  - default AlmaDL footer styling
+  - style for a (custom) editorial team page
+  - additional icons to frontend
+  - several minor changes to padding & co
+  - hide/remove vertical framing elements
+  - size and border of issue covers
+- fixes:
+  - style: fix overflow bug in Search button
+  - fix style of TOC when a section doesn't display title
