@@ -7,6 +7,15 @@
 }
 
 // we don't have any classes!
-.pkp_navigation_primary li:nth-child(5) {
-  display: none;
+// this implies having "Announcements" enabled...
+#navigationPrimary {
+  // settings
+  > li:nth-of-type(4),
+  // users
+  > li:nth-child(5),
+  // tools
+  > li:nth-child(6) {
+    //display: none;
+    background: #801515;
+  }
 }
