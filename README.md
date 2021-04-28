@@ -22,6 +22,7 @@ Child of the default theme, it carries a few adjustments and customization.
   - several minor changes to padding & co
   - hide/remove vertical framing elements
   - size and border of issue covers
+  - NavMenu button (small screens) on the right side
 - fixes:
   - style: fix overflow bug in Search button
   - fix style of TOC when a section doesn't display title
