@@ -15,7 +15,7 @@
 {assign var=issueSeries value=$issue->getIssueSeries()}
 {assign var=issueCover value=$issue->getLocalizedCoverImageUrl()}
 
-<div class="obj_issue_summary">
+<div class="obj_issue_summary" id="issue_summary_{$issue->getBestIssueId()|escape}">
 
 	{if $issueCover}
 		<a class="cover" href="{url op="view" path=$issue->getBestIssueId()}">

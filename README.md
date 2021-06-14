@@ -5,7 +5,7 @@ Child of the default theme, it carries a few adjustments and customization.
 ## Main features
 
 - AdditionalHomeContent in its former position (OJS2)
-- add classes to issue TOC to allow more customization to each issue
+- add classes and iDs to issue TOC and archive to allow more customization to each issue
 - (a rudimental) solution to show a warning into the editorial backend
 - new theme option: adjust base font size
 - render html in titles on article page (temporary solution)
