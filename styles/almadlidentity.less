@@ -434,3 +434,30 @@
 .pkp_site_nav_menu--isOpen {
 	box-shadow:0 8px 10px 0 rgba(0,0,0,0.2);
 }
+// TEXT STYLING
+.page {
+	// definition lists
+	dd p {
+		margin: 10px 0;
+
+		&:last-child {
+			margin-bottom: 10px;
+		}
+	}
+	dt {
+		margin-top: 30px;
+	}
+
+	.smallcaps,
+	.small-caps {
+		font-variant: small-caps;
+	}
+	.underline {
+		text-decoration: underline;
+	}
+	blockquote {
+		border-left: 3px @bg-shade solid;
+		margin-left: 0;
+		padding-left: 40px
+	}
+}

@@ -4,8 +4,11 @@
 body {
   background-color: #f2f2f2;
   font-family: sans-serif;
-  line-height: 1.5em;
   padding: 1vh 5vw;
+
+  p {
+    line-height: 1.5em;
+  }
 }
 h1,
 h2,
@@ -23,4 +26,28 @@ a {
     color: @primary-lift;
     text-decoration: underline;
   }
+}
+// definition lists
+dd p {
+  margin: 10px 0;
+
+  &:last-child {
+  margin-bottom: 10px;
+  }
+}
+dt {
+  margin-top: 30px;
+}
+
+.smallcaps,
+.small-caps {
+  font-variant: small-caps;
+}
+.underline {
+  text-decoration: underline;
+}
+blockquote {
+  border-left: 3px @bg-shade solid;
+  margin-left: 0;
+  padding-left: 40px
 }
