@@ -286,20 +286,34 @@
 		margin: 25px 0;
 	}
 }
+// home and issue pages
 .obj_issue_toc {
 	margin-bottom: 45px;
 
 	.published {
 		margin: 0;
 	}
-}
-.obj_article_summary > .title {
 	// normal font for articles in TOC
-	font-family: @font;
-	font-weight: 400;
-}
-@media (min-width: @screen-desktop) {
-	.obj_issue_toc {
+	.obj_article_summary > .title {
+		font-family: @font;
+		font-weight: 400;
+	}
+	// margin if section has not display-title
+	.sec_no_title.section {
+		margin-top: 60px;
+	}
+	@media (min-width: @screen-tablet) {
+		// margin if section has not display-title
+		.sec_no_title.section {
+			margin-top: 30px;
+
+			// position the line if section has no display-title
+			&:before {
+				top: 20px;
+			}
+		}
+	}
+	@media (min-width: @screen-desktop) {
 		.galleys,
 		.section {
 			margin-top: 0;
@@ -311,7 +325,7 @@
 			}
 		}
 		.sections:not(:first-child) {
-			margin-top: 30px;
+			padding-top: 30px;
 		}
 		// position the line if section has no display-title
 		.sec_no_title.section:before {
