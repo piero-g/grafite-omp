@@ -2,6 +2,8 @@
 
 Child of the default theme, it carries a few adjustments and customization.
 
+*Note: current version for OJS3.3, check tags for OJS3.2 versions*
+
 ## Main features
 
 - AdditionalHomeContent in its former position (OJS2)
