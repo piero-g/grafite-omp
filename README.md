@@ -1,10 +1,10 @@
-# Default theme for AlmaDL Journals -- OJS3
+# Default theme for AlmaDL OMP3.4
 
 Child of the default theme, it carries a few adjustments and customization.
 
-*Note: current version for OJS3.3, check tags for OJS3.2 versions*
+*Note: current dev version for OMP3.4, other branches for OJS versions*
 
-## Main features
+## Main features -- ToDo
 
 - AdditionalHomeContent in its former position (OJS2)
 - add classes and iDs to issue TOC and archive to allow more customization to each issue

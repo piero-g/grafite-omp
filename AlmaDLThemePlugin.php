@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @file plugins/themes/almadlDefault/AlmaDLThemePlugin.inc.php
+ * @file AlmaDLThemePlugin.php
  *
- * Copyright (c) 2014-2016 Simon Fraser University Library
- * Copyright (c) 2003-2016 John Willinsky
- * Distributed under the GNU GPL v2. For full terms see the file docs/COPYING.
+ * Copyright (c) 2014-2024 Simon Fraser University Library
+ * Copyright (c) 2003-2024 John Willinsky
+ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class AlmaDLThemePlugin
- * @ingroup plugins_themes_almadldefault
- *
  * @brief AlmaDL Default theme
  */
-import('lib.pkp.classes.plugins.ThemePlugin');
+namespace APP\plugins\themes\almadlDefault;
+
+use PKP\plugins\ThemePlugin;
 
 class AlmaDLThemePlugin extends ThemePlugin {
 	/**
@@ -63,7 +63,7 @@ class AlmaDLThemePlugin extends ThemePlugin {
 		]);
 
 		/* load additional style */
-		$this->modifyStyle('stylesheet', array('addLess' => array('styles/almadlidentity.less')));
+		$this->modifyStyle('stylesheet', ['addLess' => ['styles/almadlidentity.less']]);
 
 		/* load LESS variables (including the ones from defaultTheme options) */
 		// Update colour based on theme option
@@ -95,20 +95,20 @@ class AlmaDLThemePlugin extends ThemePlugin {
 		}
 		// Pass additional LESS variables based on options
 		if (!empty($additionalLessVariables)) {
-			$this->modifyStyle('stylesheet', array('addLessVariables' => join($additionalLessVariables)));
+			$this->modifyStyle('stylesheet', ['addLessVariables' => join($additionalLessVariables)]);
 		}
 
 		/* load additional js */
 		$this->addScript('almadldefault', 'js/expand.js');
 
 		/* load style in HTML galleys */
-		$this->addStyle('htmlGalley', 'styles/htmlgalley.less', array('contexts' => 'htmlGalley'));
+		$this->addStyle('htmlGalley', 'styles/htmlgalley.less', ['contexts' => 'htmlGalley']);
 
 		/* load additional style in backend */
 		//$this->modifyStyle('pkpLib', array('addLess' => array('styles/backend.less'))); this won't work, apparently
-		$this->addStyle('backend', 'styles/backend.less', array('contexts' => 'backend'));
+		$this->addStyle('backend', 'styles/backend.less', ['contexts' => 'backend']);
 		/* load warning script in backend */
-		//$this->addScript('backend', 'js/warning.js', array('contexts' => 'backend'));
+		//$this->addScript('backend', 'js/warning.js', ['contexts' => 'backend']);
 	}
 
 	/**
@@ -128,4 +128,6 @@ class AlmaDLThemePlugin extends ThemePlugin {
 	}
 }
 
-?>
+if (!PKP_STRICT_MODE) {
+	class_alias('\APP\plugins\themes\almadlDefault\AlmaDLThemePlugin', '\AlmaDLThemePlugin');
+]
