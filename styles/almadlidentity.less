@@ -129,6 +129,12 @@
 	.pkp_page_index .additional_content {
 		border-top: 0;
 	}
+	@media(min-width: @screen-lg-desktop) {
+		// vertical separator in book boxes (index, press & catalog)
+		.cmp_monographs_list .obj_monograph_summary:first-child {
+			border-right: 1px solid @bg;
+		}
+	}
 	@media(min-width: @screen-tablet) {
 		// vertical separator in announcements box in home
 		.pkp_page_index {
@@ -147,8 +153,8 @@
 				}
 			}
 		}
-		// separators in article page:
-		.obj_article_details {
+		// separators in monograph/chapter page:
+		.obj_monograph_full {
 			// details column
 			.entry_details {
 				border-left: 1px solid @bg;
@@ -229,7 +235,7 @@
 	margin-top: 2em;
 }
 .foot-publisher,
-.foot-journals {
+.foot-press {
 	padding-top: 1em;
 }
 .foot-othertitle,
@@ -279,79 +285,6 @@
 	}
 }
 
-// TABLE of CONTENTS
-// in home
-.pkp_page_index .current_issue {
-	.current_issue_title {
-		margin: 25px 0;
-	}
-}
-// home and issue pages
-.obj_issue_toc {
-	margin-bottom: 45px;
-
-	.description {
-		margin-bottom: 20px;
-	}
-
-	.published {
-		margin: 0;
-	}
-	// normal font for articles in TOC
-	.obj_article_summary > .title {
-		font-family: @font;
-		font-weight: 400;
-	}
-	// margin if section has not display-title
-	.sec_no_title.section {
-		margin-top: 60px;
-	}
-	@media (min-width: @screen-tablet) {
-		// margin if section has not display-title
-		.sec_no_title.section {
-			margin-top: 30px;
-
-			// position the line if section has no display-title
-			&:before {
-				top: 20px;
-			}
-		}
-	}
-	@media (min-width: @screen-desktop) {
-		.galleys,
-		.section {
-			margin-top: 0;
-			margin-bottom: 0;
-			padding-top: 0;
-
-			&:before {
-				top: 15px;
-			}
-		}
-		.sections:not(:first-child) {
-			padding-top: 30px;
-		}
-		// position the line if section has no display-title
-		.sec_no_title.section:before {
-			top: -20px;
-		}
-	}
-}
-// Issue/Article cover
-.obj_issue_toc .cover,
-.obj_issue_summary .cover,
-.cover_image {
-	img {
-		border: 1px solid @text-light;
-	}
-}
-@media (min-width: @screen-tablet) {
-	.obj_issue_summary .cover {
-		// default is 25%, this is a safer value
-		max-width: 22%;
-	}
-}
-
 // FONT SIZES ADJUSTMENTS
 .pkp_structure_main .current_issue {
 	h2 {
@@ -378,7 +311,7 @@
 
 	h2 {
 		font-size: @font-bump; // default @font-base;
-		line-height: @line-bump;// default @line-base;
+		line-height: @line-bump; // default @line-base;
 	}
 }
 

@@ -15,10 +15,4 @@ msgid "plugins.themes.almadldefault.name"
 msgstr "AlmaDL Default Theme"
 
 msgid "plugins.themes.almadldefault.description"
-msgstr "This theme is a child of the default theme and it is the default choice for AlmaDL Journals."
-
-msgid "plugins.themes.almadldefault.option.mainFontSize.label"
-msgstr "Base Font Size"
-
-msgid "plugins.themes.almadldefault.option.mainFontSize.description"
-msgstr "Adjust this parameter if the font size of your selected font is bigger or smaller than desired."
+msgstr "This theme is a child of the default theme and it is the default choice for AlmaDL Books."
