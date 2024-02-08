@@ -26,6 +26,13 @@
 		<img src="{$publicFilesDir}/{$homepageImage.uploadName|escape:"url"}" alt="{$homepageImageAltText|escape}">
 	{/if}
 
+	{* Additional Homepage Content *}
+	{if $additionalHomeContent}
+		<div class="additional_content">
+			{$additionalHomeContent}
+		</div>
+	{/if}
+
 	{* Spotlights *}
 	{if !empty($spotlights)}
 		<h2 id="homepageSpotlights" class="pkp_screen_reader">
@@ -72,13 +79,6 @@
 				{/if}
 			{/foreach}
 			</div><!-- .more -->
-		</div>
-	{/if}
-
-	{* Additional Homepage Content *}
-	{if $additionalHomeContent}
-		<div class="additional_content">
-			{$additionalHomeContent}
 		</div>
 	{/if}
 
