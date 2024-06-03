@@ -11,6 +11,20 @@
 @icon-light: fadeout(@text-light, 20%);
 @announcements-box: true;
 
+// font size refactored since 3.3 (now uses rem!)
+@sestuple: 4.29rem; // maybe even 4.30rem
+
+// memo
+// https://github.com/pkp/ojs/blob/stable-3_3_0/plugins/themes/default/styles/variables.less
+//@screen-phone:          480px
+//@screen-tablet:         768px (-container: - 40px)
+//@screen-desktop:        992px (-container: - 40px)
+//@screen-lg-desktop:     1200px (-container: - 40px)
+// HD screen breakpoint
+@screen-hd-desktop:       1450px;
+@screen-hd-desktop-container: @screen-hd-desktop - 40px;
+
+/* now unnecessary:
 //Fonts
 @font-sml:               (@font-base - 1); // default: 13px
 @font-base:              14px; // default: 14px
@@ -24,6 +38,46 @@
 @line-bump:              (@font-base - 4) * 2; // was @double
 @line-lead:              (@font-base - 4) * 3; // was @triple;
 @line-header:            (@font-base - 4) * 3; // was @triple;
+*/
+
+// WIDE SCREEN (above 1450px)
+@media(min-width: @screen-hd-desktop) {
+	// Page container widths
+	.pkp_site_name_wrapper,
+	.pkp_navigation_primary_wrapper,
+	.pkp_navigation_user,
+	.pkp_search_mobile,
+	.pkp_structure_content,
+	.pkp_structure_footer {
+			width: @screen-hd-desktop-container;
+	}
+	.has_site_logo {
+		.pkp_head_wrapper {
+			width: @screen-hd-desktop-container;
+		}
+	}
+	.pkp_structure_main {
+		width: @screen-hd-desktop-container - @sidebar-width;
+
+		&:after {
+			left: @screen-hd-desktop-container - @sidebar-width;
+		}
+	}
+	body[dir="rtl"] {
+		.pkp_structure_main {
+			&:after {
+				left: auto;
+				right: @screen-hd-desktop-container - @sidebar-width;
+			}
+		}
+	}
+	// monograph details
+	.obj_monograph_full {
+		.main_entry {
+			width: @screen-hd-desktop-container - (@sidebar-width * 2);
+		}
+	}
+}
 
 // Expandable elements (button + expandable div)
 .button_exp {
