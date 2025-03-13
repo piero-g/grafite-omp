@@ -11,7 +11,7 @@
  * @uses $authorUserGroups Traversible The set of author user groups
  * @uses $isFeatured bool Is this a featured monograph?
  *}
-<div class="obj_monograph_summary{if $isFeatured} is_featured{/if}">
+<div class="obj_monograph_summary{if $isFeatured} is_featured{/if}{if $monograph->getSeriesId()} series_{$monograph->getSeriesId()}{/if}">
 		<a {if $press}href="{url press=$press->getPath() page="catalog" op="book" path=$monograph->getBestId()}"{else}href="{url page="catalog" op="book" path=$monograph->getBestId()}"{/if} class="cover">
 			{assign var="coverImage" value=$monograph->getCurrentPublication()->getLocalizedData('coverImage')}
 			<img

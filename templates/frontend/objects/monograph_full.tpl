@@ -72,7 +72,7 @@
  * @uses $ccLicenseBadge string An HTML string containing a CC license image and
  *       text. Only appears when license URL matches a known CC license.
  *}
-<div class="obj_monograph_full">
+<div class="obj_monograph_full{if $series} series_{$series->getId()}{/if}">
 
 	{* Indicate if this is only a preview *}
 	{if $publication->getData('status') !== \PKP\submission\PKPSubmission::STATUS_PUBLISHED}

@@ -32,7 +32,7 @@
  * @uses $firstDatePublished date Earliest chapter publishing date.
  * @uses $chapterPublicationIds array List of publication ids containing this chapter.
  *}
-<div class="obj_monograph_full obj_chapter">
+<div class="obj_monograph_full obj_chapter{if $series} series_{$series->getId()}{/if}">
 
 	{* Notification that this is an old version *}
 	{if $currentPublication->getId() !== $publication->getId()}
