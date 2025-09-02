@@ -19,7 +19,7 @@
  *}
 {include file="frontend/components/header.tpl" pageTitleTranslated=$series->getLocalizedTitle()|escape}
 
-<div class="page page_catalog_series">
+<div class="page page_catalog_series series_{$series->getId()}">
 
 	{* Breadcrumb *}
 	{include file="frontend/components/breadcrumbs_catalog.tpl" type="series" currentTitle=$series->getLocalizedTitle()}
