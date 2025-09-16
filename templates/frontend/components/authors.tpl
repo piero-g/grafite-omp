@@ -65,7 +65,11 @@
 					{capture assign="authorAffiliation"}<span class="value">{$author->getLocalizedAffiliation()|escape}</span>{/capture}
 					{translate key="submission.authorWithAffiliation" name=$authorName affiliation=$authorAffiliation}
 				{else}
-					<span class="label">{$author->getFullName()|escape}</span>
+					{if $identifyAsEditors}
+						<span class="label">{translate key="submission.editorName" editorName=$author->getFullName()|escape}</span>
+					{else}
+						<span class="label">{$author->getFullName()|escape}</span>
+					{/if}
 				{/if}
 				{if !$smarty.foreach.authors.last}
 					{translate key="submission.authorListSeparator"}
