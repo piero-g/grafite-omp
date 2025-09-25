@@ -16,3 +16,6 @@ msgstr "Tema predefinito di AlmaDL"
 
 msgid "plugins.themes.almadldefault.description"
 msgstr "Questo è un tema figlio del tema di default ed è la scelta predefinita per le press di AlmaDL Books."
+
+msgid "plugins.themes.almadldefault.backToTop"
+msgstr "Torna in alto"

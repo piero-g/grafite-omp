@@ -28,7 +28,7 @@ class AlmaDLThemePlugin extends ThemePlugin {
 		$this->modifyStyle('stylesheet', ['addLess' => ['styles/almadlidentity.less']]);
 
 		/* load additional js */
-		$this->addScript('almadldefault', 'js/expand.js');
+		$this->addScript('almadldefault', 'js/main.js');
 
 		/* load style in HTML galleys */
 		//$this->addStyle('htmlGalley', 'styles/htmlgalley.less', ['contexts' => 'htmlGalley']);

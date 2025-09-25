@@ -16,3 +16,6 @@ msgstr "AlmaDL Default Theme"
 
 msgid "plugins.themes.almadldefault.description"
 msgstr "This theme is a child of the default theme and it is the default choice for AlmaDL Books."
+
+msgid "plugins.themes.almadldefault.backToTop"
+msgstr "Back to top"
