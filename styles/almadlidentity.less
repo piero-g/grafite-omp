@@ -210,10 +210,12 @@
 }
 // separators on sidebar when collapsed
 .pkp_structure_sidebar {
-  border-top: 1px solid @bg-shade;
+	border-top: 1px solid @bg-shade;
 }
-@media (min-width: @screen-deskop) {
-	border-top: 0;
+@media (min-width: @screen-desktop) {
+	.pkp_structure_sidebar {
+		border-top: 0;
+	}
 }
 
 // HOMEPAGE
@@ -453,4 +455,45 @@
 	.cover img {
 		border: 1px solid @bg-shade;
 	}
+}
+
+// Back To Top Link
+.backToTopBtn {
+	background: #595959;
+	border: 0;
+	border-radius: 3px;
+	color: #ffffff;
+	cursor: pointer;
+	display: block;
+	opacity: 0;
+	padding: 10px 14px;
+	position: fixed;
+	bottom: 30px;
+	right: 30px;
+	transition: transform 0.5s, opacity 0.3s;
+	transform: translateY(100px);
+	z-index: 999;
+
+	.backToTopBtnText {
+		display: none;
+	}
+}
+@media (min-width: @screen-desktop) {
+	.backToTopBtn {
+		bottom: 50px;
+		right: 50px;
+		padding: 8px;
+
+		.backToTopBtnText {
+			display: inline;
+		}
+	}
+}
+.showScrollBtn {
+	transform: translateY(0);
+	opacity: 1;
+	background: #595959;
+	color: #ffffff;
+	border: 0;
+	border-radius: 3px;
 }
