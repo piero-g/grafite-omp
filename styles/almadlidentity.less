@@ -321,6 +321,33 @@
 			color: @icon-light;
 		}
 	}
+	// mark current language
+	li {
+		a {
+			margin-left: -3px;
+			padding: 3px;
+
+			// see .pkp_navigation_user in head.less
+			&:focus {
+				background: @text-bg-base;
+				color: @bg-base;
+				outline: 0;
+				text-decoration: none;
+			}
+		}
+		&.current a {
+			// same as series block, OMP 3.4
+			border-left: 4px solid @bg-border-color;
+			color: @text-light;
+			cursor: text;
+			padding-left: 0.5em;
+			text-decoration: none;
+
+			&:focus {
+				background: @bg;
+			}
+		}
+	}
 }
 // user icons
 .pkp_navigation_user>li:first-child {
