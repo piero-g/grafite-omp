@@ -1,13 +1,20 @@
 // if loading with "addStyle" you have to specify all the variables
-// we don't have any classes!
-// this implies having "Announcements" enabled...
-.app__nav {
-  li.app__navGroup:nth-child(5) {
-    border-left: 3px solid #801515;
+@alert: #801515;
 
-    li a:hover {
-      background: #801515;
-      color: white;
+// apparently IDs for menu are not reliable
+// this implies having "Announcements" enabled...
+#app-nav {
+  div[data-pc-section="panel"]:nth-child(5),
+  div[data-pc-section="panel"]:nth-child(7),
+  div[data-pc-section="panel"]:nth-child(8) {
+    border-left: 4px solid @alert;
+
+    a {
+      margin-left: -4px;
+
+      &:hover {
+        background-color: @alert;
+      }
     }
   }
 }
