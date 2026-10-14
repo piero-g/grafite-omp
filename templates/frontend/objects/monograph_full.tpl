@@ -1,8 +1,8 @@
 {**
  * templates/frontend/objects/monograph_full.tpl
  *
- * Copyright (c) 2014-2021 Simon Fraser University
- * Copyright (c) 2003-2021 John Willinsky
+ * Copyright (c) 2014-2025 Simon Fraser University
+ * Copyright (c) 2003-2025 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @brief Display a full view of a monograph. Expected to be primary object on
@@ -46,8 +46,8 @@
  * Core components are produced manually below, but can also be added via
  * plugins using the hooks provided:
  *
- * Templates::Catalog::Book::Main
- * Templates::Catalog::Book::Details
+ * @hook Templates::Catalog::Book::Main []
+ * @hook Templates::Catalog::Book::Details []
  *
  * @uses $currentPress Press The press currently being viewed
  * @uses $monograph Monograph The monograph to be displayed
@@ -68,6 +68,7 @@
  * @uses $sharingCode string Code snippet for a social sharing widget
  * @uses $blocks array List of HTML snippets to display block elements
  * @uses $currency Currency The Currency object representing the press's currency, if configured.
+ * @uses $licenseTerms string License terms.
  * @uses $licenseUrl string The URL which provides license information.
  * @uses $ccLicenseBadge string An HTML string containing a CC license image and
  *       text. Only appears when license URL matches a known CC license.
@@ -77,7 +78,7 @@
 	{* Indicate if this is only a preview *}
 	{if $publication->getData('status') !== \PKP\submission\PKPSubmission::STATUS_PUBLISHED}
 		<div class="cmp_notification notice">
-			{capture assign="submissionUrl"}{url page="workflow" op="access" path=$monograph->getId()}{/capture}
+			{capture assign="submissionUrl"}{url page="dashboard" op="editorial" workflowSubmissionId=$monograph->getId()}{/capture}
 			{translate key="submission.viewingPreview" url=$submissionUrl}
 		</div>
 	{/if}
@@ -128,7 +129,7 @@
 					</h2>
 					<span class="value">
 					{foreach name="keywords" from=$publication->getLocalizedData('keywords') item=keyword}
-						{$keyword|escape}{if !$smarty.foreach.keywords.last}, {/if}
+						{$keyword.name|escape}{if !$smarty.foreach.keywords.last}{translate key="common.commaListSeparator"}{/if}						
 					{/foreach}
 				</span>
 				</div>
@@ -217,8 +218,8 @@
 
 			{call_hook name="Templates::Catalog::Book::Main"}
 
-			{* Usage statistics chart*}
-			{if $activeTheme->getOption('displayStats') != 'none'}
+			{* Usage statistics chart *}
+			{if $activeTheme && $activeTheme->getOption('displayStats') != 'none'}
 				{$activeTheme->displayUsageStatsGraph($monograph->getId())}
 				<section class="item downloads_chart">
 					<h2 class="label">
@@ -253,10 +254,10 @@
 						{if $author->getLocalizedBiography()}
 							<div class="sub_item">
 								<div class="label">
-									{if $author->getLocalizedAffiliation()}
+									{if $author->getLocalizedAffiliationNamesAsString()}
 										{capture assign="authorName"}{$author->getFullName()|escape}{/capture}
-										{capture assign="authorAffiliation"}<span class="affiliation">{$author->getLocalizedAffiliation()|escape}</span>{/capture}
-										{translate key="submission.authorWithAffiliation" name=$authorName affiliation=$authorAffiliation}
+										{capture assign="authorAffiliations"} {$author->getLocalizedAffiliationNamesAsString(null, ', ')|escape} {/capture}
+										{translate key="submission.authorWithAffiliation" name=$authorName affiliation=$authorAffiliations}
 									{else}
 										{$author->getFullName()|escape}
 									{/if}
@@ -271,13 +272,13 @@
 			{/if}
 
 			{* References *}
-			{if $citations || $publication->getData('citationsRaw')}
+			{if count($citations) || (string) $publication->getData('citationsRaw')}
 				<div class="item references">
 					<h2 class="label">
 						{translate key="submission.citations"}
 					</h2>
 					<div class="value">
-						{if $citations}
+						{if count($citations)}
 							{foreach from=$citations item=$citation}
 								<p>{$citation->getCitationWithLinks()|strip_unsafe_html}</p>
 							{/foreach}
@@ -422,7 +423,7 @@
 			{/if}
 
 			{* License *}
-			{if $publication->getData('licenseUrl')}
+			{if $currentContext->getLocalizedData('licenseTerms') || $publication->getData('licenseUrl')}
 				<div class="item license">
 					<h2 class="label">
 						{translate key="submission.license"}
@@ -434,6 +435,7 @@
 							{translate key="submission.license"}
 						</a>
 					{/if}
+					{$currentContext->getLocalizedData('licenseTerms')}
 				</div>
 			{/if}
 

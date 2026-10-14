@@ -1,8 +1,8 @@
 {**
  * templates/frontend/objects/chapter.tpl
  *
- * Copyright (c) 2014-2021 Simon Fraser University
- * Copyright (c) 2003-2021 John Willinsky
+ * Copyright (c) 2014-2025 Simon Fraser University
+ * Copyright (c) 2003-2025 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @brief Display a full view of a chapter. Expected to be primary object on
@@ -11,8 +11,8 @@
  * Core components are produced manually below, but can also be added via
  * plugins using the hooks provided:
  *
- * Templates::Catalog::Chapter::Main
- * Templates::Catalog::Chapter::Details
+ * @hook Templates::Catalog::Chapter::Main []
+ * @hook Templates::Catalog::Chapter::Details []
  *
  * @uses $currentPress Press The press currently being viewed
  * @uses $monograph Monograph The monograph to be displayed
@@ -31,6 +31,7 @@
  * @uses $datePublished	date Date this chapter was published.
  * @uses $firstDatePublished date Earliest chapter publishing date.
  * @uses $chapterPublicationIds array List of publication ids containing this chapter.
+ *
  *}
 <div class="obj_monograph_full obj_chapter{if $series} series_{$series->getId()}{/if}">
 
@@ -77,7 +78,7 @@
 			{/if}
 
 			{* Abstract *}
-			{if !empty($chapter->getLocalizedData('abstract'))}
+			{if $chapter->getLocalizedData('abstract')}
 				<div class="item abstract">
 					<h2 class="label">
 						{translate key="submission.synopsis"}
@@ -110,10 +111,10 @@
 						{if $author->getLocalizedBiography()}
 							<div class="sub_item">
 								<div class="label">
-									{if $author->getLocalizedAffiliation()}
+									{if $author->getLocalizedAffiliationNamesAsString()}
 										{capture assign="authorName"}{$author->getFullName()|escape}{/capture}
-										{capture assign="authorAffiliation"}<span class="affiliation">{$author->getLocalizedAffiliation()|escape}</span>{/capture}
-										{translate key="submission.authorWithAffiliation" name=$authorName affiliation=$authorAffiliation}
+										{capture assign="authorAffiliations"}<span class="affiliation">{$author->getLocalizedAffiliationNamesAsString(null, ', ')|escape}</span>{/capture}
+										{translate key="submission.authorWithAffiliation" name=$authorName affiliation=$authorAffiliations}
 									{else}
 										{$author->getFullName()|escape}
 									{/if}

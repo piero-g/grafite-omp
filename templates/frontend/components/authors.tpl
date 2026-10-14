@@ -1,8 +1,8 @@
 {**
  * templates/frontend/components/authors.tpl
  *
- * Copyright (c) 2014-2021 Simon Fraser University
- * Copyright (c) 2003-2021 John Willinsky
+ * Copyright (c) 2014-2025 Simon Fraser University
+ * Copyright (c) 2003-2025 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @brief Display authors of book or chapter
@@ -20,7 +20,7 @@
 	</h2>
 
 	{* Only show editors for edited volumes *}
-	{if $monograph->getWorkType() == $monograph::WORK_TYPE_EDITED_VOLUME && $editors|@count && !$isChapterRequest}
+	{if $monograph->getData('workType') == $monograph::WORK_TYPE_EDITED_VOLUME && $editors|@count && !$isChapterRequest}
 		{assign var="authors" value=$editors}
 		{assign var="identifyAsEditors" value=true}
 	{/if}
@@ -36,15 +36,28 @@
 						{$author->getFullName()|escape}
 					{/if}
 				</div>
-				{if $author->getLocalizedAffiliation()}
-					<div class="value">
-						{$author->getLocalizedAffiliation()|escape}
+				{if count($author->getAffiliations()) > 0}
+					<div class="value affiliation">
+						{assign var="renderedAffiliation" value=false}
+						{foreach from=$author->getAffiliations() item="affiliation"}
+							{if $affiliation->getLocalizedName() || $affiliation->getRor()}
+								{if $renderedAffiliation}{translate key="common.commaListSeparator"}{/if}
+								{if $affiliation->getLocalizedName()}<span>{$affiliation->getLocalizedName()|escape}</span>{/if}
+								{if $affiliation->getRor()}<a href="{$affiliation->getRor()|escape}">{$rorIdIcon}</a>{/if}
+								{assign var="renderedAffiliation" value=true}
+							{/if}
+						{/foreach}
 					</div>
 				{/if}
 				{if $author->getOrcid()}
 					<span class="orcid">
+						{if $author->hasVerifiedOrcid()}
+							{$orcidIcon}
+						{else}
+							{$orcidUnauthenticatedIcon}
+						{/if}
 						<a href="{$author->getOrcid()|escape}" target="_blank">
-							{$author->getOrcid()|escape}
+							{$author->getOrcidDisplayValue()|escape}
 						</a>
 					</span>
 				{/if}
@@ -56,13 +69,13 @@
 		{foreach name="authors" from=$authors item=author}
 			{* strip removes excess white-space which creates gaps between separators *}
 			{strip}
-				{if $author->getLocalizedAffiliation()}
+				{if $author->getLocalizedAffiliationNamesAsString()}
 					{if $identifyAsEditors}
 						{capture assign="authorName"}<span class="label">{translate key="submission.editorName" editorName=$author->getFullName()|escape}</span>{/capture}
 					{else}
 						{capture assign="authorName"}<span class="label">{$author->getFullName()|escape}</span>{/capture}
 					{/if}
-					{capture assign="authorAffiliation"}<span class="value">{$author->getLocalizedAffiliation()|escape}</span>{/capture}
+					{capture assign="authorAffiliations"}<span class="value">{$author->getLocalizedAffiliationNamesAsString(null, ', ')|escape}</span>{/capture}
 					{translate key="submission.authorWithAffiliation" name=$authorName affiliation=$authorAffiliation}
 				{else}
 					{if $identifyAsEditors}
