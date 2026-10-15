@@ -1,19 +1,27 @@
 // if loading with "addStyle" you have to specify all the variables
 @alert: #801515;
 
-// apparently IDs for menu are not reliable
-// this implies having "Announcements" enabled...
+// Different color for the most delicate menù items
+// neither menu IDs nor the order are reliable
+// this should work all the time
 #app-nav {
-  div[data-pc-section="panel"]:nth-child(5),
-  div[data-pc-section="panel"]:nth-child(7),
-  div[data-pc-section="panel"]:nth-child(8) {
-    border-left: 4px solid @alert;
+  div[data-pc-section="panel"] {
 
-    a {
-      margin-left: -4px;
+    // Settings (excluding Announcements)
+    &:has(a[href*="management/settings/"]):not(:has(a[href*="management/settings/announcements"])),
+    // Tools
+    &:has(a[href*="management/tools"]),
+    // Administration
+    &:has(a[href*="admin"]) {
 
-      &:hover {
-        background-color: @alert;
+      border-left: 4px solid @alert;
+
+      a {
+        margin-left: -4px;
+
+        &:hover {
+          background-color: @alert;
+        }
       }
     }
   }
