@@ -11,11 +11,11 @@ msgstr ""
 "PO-Revision-Date: 2021-02-03T09:30:00+01:00\n"
 "Language: \n"
 
-msgid "plugins.themes.almadldefault.name"
-msgstr "AlmaDL Default Theme"
+msgid "plugins.themes.grafite.name"
+msgstr "Grafite Theme"
 
-msgid "plugins.themes.almadldefault.description"
-msgstr "This theme is a child of the default theme and it is the default choice for AlmaDL Books."
+msgid "plugins.themes.grafite.description"
+msgstr "This theme is a child of the default theme and it is developed by Alma Diamond (University of Bologna Open Access publishing services)."
 
-msgid "plugins.themes.almadldefault.backToTop"
+msgid "plugins.themes.grafite.backToTop"
 msgstr "Back to top"

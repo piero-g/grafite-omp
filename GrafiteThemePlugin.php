@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @file AlmaDLThemePlugin.php
+ * @file GrafiteThemePlugin.php
  *
  * Copyright (c) 2014-2024 Simon Fraser University Library
  * Copyright (c) 2003-2024 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
- * @class AlmaDLThemePlugin
- * @brief AlmaDL Default theme
+ * @class GrafiteThemePlugin
+ * @brief Grafite theme
  */
-namespace APP\plugins\themes\almadlDefault;
+namespace APP\plugins\themes\grafite;
 
 use PKP\plugins\ThemePlugin;
 
-class AlmaDLThemePlugin extends ThemePlugin {
+class GrafiteThemePlugin extends ThemePlugin {
 	/**
 	 * Initialize the theme's styles, scripts and hooks. This is only run for
 	 * the currently active theme.
@@ -25,10 +25,10 @@ class AlmaDLThemePlugin extends ThemePlugin {
 		$this->setParent('defaultthemeplugin');
 
 		/* load additional style */
-		$this->modifyStyle('stylesheet', ['addLess' => ['styles/almadlidentity.less']]);
+		$this->modifyStyle('stylesheet', ['addLess' => ['styles/grafite.less']]);
 
 		/* load additional js */
-		$this->addScript('almadldefault', 'js/main.js');
+		$this->addScript('grafite', 'js/main.js');
 
 		/* load style in HTML galleys */
 		//$this->addStyle('htmlGalley', 'styles/htmlgalley.less', ['contexts' => 'htmlGalley']);
@@ -44,7 +44,7 @@ class AlmaDLThemePlugin extends ThemePlugin {
 	 * @return string
 	 */
 	function getDisplayName() {
-		return __('plugins.themes.almadldefault.name');
+		return __('plugins.themes.grafite.name');
 	}
 
 	/**
@@ -52,10 +52,10 @@ class AlmaDLThemePlugin extends ThemePlugin {
 	 * @return string
 	 */
 	function getDescription() {
-		return __('plugins.themes.almadldefault.description');
+		return __('plugins.themes.grafite.description');
 	}
 }
 
 if (!PKP_STRICT_MODE) {
-	class_alias('\APP\plugins\themes\almadlDefault\AlmaDLThemePlugin', '\AlmaDLThemePlugin');
+	class_alias('\APP\plugins\themes\grafite\GrafiteThemePlugin', '\GrafiteThemePlugin');
 }

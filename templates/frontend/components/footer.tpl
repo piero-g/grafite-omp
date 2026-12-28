@@ -27,7 +27,7 @@
 		{/if}
 	{/if}
 </div><!-- pkp_structure_content -->
-<button role="presentation" focusable="false" class="backToTopBtn">↑<span class="backToTopBtnText">&nbsp;{translate key="plugins.themes.almadldefault.backToTop"}</span></button>
+<button role="presentation" focusable="false" class="backToTopBtn">↑<span class="backToTopBtnText">&nbsp;{translate key="plugins.themes.grafite.backToTop"}</span></button>
 
 <div class="pkp_structure_footer_wrapper" role="contentinfo">
 	<a id="pkp_content_footer"></a>

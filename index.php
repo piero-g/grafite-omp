@@ -7,8 +7,8 @@
  * Copyright (c) 2003-2024 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
- * @brief Wrapper for default AlmaDL theme plugin.
+ * @brief Wrapper for default Grafite theme plugin.
  *
  */
 
-return new \APP\plugins\themes\almadlDefault\AlmaDLThemePlugin();
+return new \APP\plugins\themes\grafite\GrafiteThemePlugin();
