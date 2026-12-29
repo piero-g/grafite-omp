@@ -1,0 +1,129 @@
+// Compile with:
+// lessc example.less ../name.css
+//
+// minified with:
+// lessc --clean-css example.less ../name.min.css
+
+// edit this line to import your press customizations:
+@import "./press-name";
+
+/*!
+*
+* @{press-name}
+*
+* To be applied on Grafite -- child theme of Default OMP3 theme
+* Version 1 | Press subversion n.: @{subversion}
+*/
+
+
+// variables
+@screen-phone:      480px;
+@screen-tablet:     768px;
+@screen-desktop:    992px;
+@screen-lg-desktop: 1200px;
+// colors
+@body-color:        #ffffff; // background body color
+
+
+// SERIES DECORATIONS
+// browse series (sidebar)
+.block_browse .has_submenu ul a {
+  border-right: 5px solid @body-color;
+  padding-right: 2rem;
+}
+// catalog entry
+.obj_monograph_summary {
+  h2.title,
+  h3.title {
+    border-right: 5px solid @body-color;
+    padding-right: 2rem;
+  }
+}
+
+// series list page (custom page!)
+.pkp_op_series {
+  .page {
+    section {
+      clear: both;
+      padding-top: 3rem;
+
+      ul {
+        list-style: none;
+        margin-top: 2rem;
+        padding-left: 0;
+
+        li {
+          margin-bottom: 1rem;
+        }
+      }
+      img {  
+        float: right;
+        margin-bottom: 3rem;
+        margin-left: 3rem;
+        margin-right: auto;
+        margin-top: auto;
+        max-width: 100px;
+        width: 100%;
+
+        @media (min-width: @screen-tablet) {
+          max-width: 150px;
+        }
+      }
+    }
+  }
+  // clean border
+  .cmp_monographs_list h2 {
+    border-bottom: 0;
+  }
+}
+
+// SERIES COLORS (requires LESS >= 3.7)
+each(@series, {
+  @num: extract(@value, 1);
+  @color: extract(@value, 2);
+
+  /* series_@{num} DECORATIONS */
+
+  // series list page
+  .pkp_op_series .series_@{num} {
+    h2 {
+      border-bottom: 2px solid @color;
+      padding-bottom: 0.8rem;
+    }
+  }
+
+  // book / chapter page
+  @media (min-width: @screen-tablet) {
+    .obj_monograph_full.series_@{num} .entry_details .item {
+      border-bottom: 1px solid @color;
+    }
+    .obj_monograph_full.series_@{num} .row {
+      border-top: 3px solid @color;
+    }
+  }
+
+  // catalog entry
+  .obj_monograph_summary.series_@{num} h2.title:hover {
+    border-right: 5px solid @color;
+  }
+  .obj_monograph_summary.series_@{num} h3.title:hover {
+    border-right: 5px solid @color;
+  }
+
+  // series pages
+  .page_catalog_series.series_@{num} h1 {
+    border-bottom: 3px solid @color;
+    padding-bottom: 1rem;
+  }
+  .pkp_page_series-details .page .series_@{num} {
+    border-top: 3px solid @color;
+    padding-top: 2.45rem;
+  }
+
+  // browse series (sidebar)
+  .block_browse .has_submenu ul .series_@{num} a:hover {
+    border-right: 5px solid @color;
+  }
+});
+
+.customizations();
