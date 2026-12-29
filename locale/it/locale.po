@@ -25,3 +25,15 @@ msgstr "Dimensione di base del font"
 
 msgid "plugins.themes.grafite.option.mainFontSize.description"
 msgstr "Modificare questo parametro se la dimensione del font utilizzato è maggiore o minore di quanto desiderato."
+
+msgid "plugins.themes.grafite.option.primaryColour.label"
+msgstr "Colore primario"
+
+msgid "plugins.themes.grafite.option.primaryColour.description"
+msgstr "Questo colore sarà utilizzato per tutti i collegamenti, garantire un contrasto con lo sfondo di almeno 4,5:1 (WCAG AA)."
+
+msgid "plugins.themes.grafite.option.headingColour.label"
+msgstr "Colore delle intestazioni"
+
+msgid "plugins.themes.grafite.option.headingColour.description"
+msgstr "Questo colore sarà utilizzato per i titoli eccetto quelli delle barre laterali, garantire un contrasto con lo sfondo di almeno 4,5:1 (WCAG AA)."

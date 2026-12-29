@@ -25,6 +25,20 @@ class GrafiteThemePlugin extends ThemePlugin {
 		$this->setParent('defaultthemeplugin');
 
 		/* load additional options */
+		// edit primary color
+		$this->addOption('primaryColour', 'FieldColor', [
+			'label' => __('plugins.themes.grafite.option.primaryColour.label'),
+			'description' => __('plugins.themes.grafite.option.primaryColour.description'),
+			'default' => '#006798',
+		]);
+
+		// add headings color
+		$this->addOption('headingColour', 'FieldColor', [
+			'label' => __('plugins.themes.grafite.option.headingColour.label'),
+			'description' => __('plugins.themes.grafite.option.headingColour.description'),
+			'default' => '#212121',
+		]);
+
 		// edit main Font Size
 		$this->addOption('mainFontSize', 'FieldSelect', [ // alt: FieldOptions (with `'type' => 'radio'`)
 			'label' => __('plugins.themes.grafite.option.mainFontSize.label'),
@@ -62,15 +76,22 @@ class GrafiteThemePlugin extends ThemePlugin {
 			'default' => '14px',
 		]);
 
-		/* get parent LESS variables */
-		//$stylesheet = $this->getStyle('stylesheet');
-		//$additionalLessVariables = $stylesheet['addLessVariables'] ?? '';
-
 		/* add new variables from options */
 		$newLessVariables = '';
 
 		if ($fontBase = $this->getOption('mainFontSize')) {
 				$newLessVariables .= "\n@rem: " . $fontBase . ";";
+		}
+
+		// Update colour based on theme option
+		if (($primaryColour = $this->getOption('primaryColour')) !== '#006798') {
+				if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $primaryColour)) $primaryColour = '#006798'; // pkp/pkp-lib#11974
+				$newLessVariables[] .= "\n@primary:" . $primaryColour . ";";
+		}
+
+		if (($headingColour = $this->getOption('headingColour')) !== '#212121') {
+				if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $headingColour)) $headingColour = '#212121'; // pkp/pkp-lib#11974
+				$newLessVariables[] .= "\n@heading-color:" . $headingColour . ";";
 		}
 
 		/* load additional style */
