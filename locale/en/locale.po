@@ -19,3 +19,9 @@ msgstr "This theme is a child of the default theme and it is developed by Alma D
 
 msgid "plugins.themes.grafite.backToTop"
 msgstr "Back to top"
+
+msgid "plugins.themes.grafite.option.mainFontSize.label"
+msgstr "Base Font Size"
+
+msgid "plugins.themes.grafite.option.mainFontSize.description"
+msgstr "Adjust this parameter if the font size of your selected font is bigger or smaller than desired."

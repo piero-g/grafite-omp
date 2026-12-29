@@ -24,8 +24,60 @@ class GrafiteThemePlugin extends ThemePlugin {
 	public function init() {
 		$this->setParent('defaultthemeplugin');
 
+		/* load additional options */
+		// edit main Font Size
+		$this->addOption('mainFontSize', 'FieldSelect', [ // alt: FieldOptions (with `'type' => 'radio'`)
+			'label' => __('plugins.themes.grafite.option.mainFontSize.label'),
+			'description' => __('plugins.themes.grafite.option.mainFontSize.description'),
+			'options' => [
+				[
+					'value' => '12px',
+					'label' => '12 pixel',
+				],
+				[
+					'value' => '13px',
+					'label' => '13 pixel',
+				],
+				[
+					'value' => '14px',
+					'label' => '14 pixel (default)',
+				],
+				[
+					'value' => '15px',
+					'label' => '15 pixel',
+				],
+				[
+					'value' => '16px',
+					'label' => '16 pixel',
+				],
+				[
+					'value' => '17px',
+					'label' => '17 pixel',
+				],
+				[
+					'value' => '18px',
+					'label' => '18 pixel',
+				],
+			],
+			'default' => '14px',
+		]);
+
+		/* get parent LESS variables */
+		//$stylesheet = $this->getStyle('stylesheet');
+		//$additionalLessVariables = $stylesheet['addLessVariables'] ?? '';
+
+		/* add new variables from options */
+		$newLessVariables = '';
+
+		if ($fontBase = $this->getOption('mainFontSize')) {
+				$newLessVariables .= "\n@rem: " . $fontBase . ";";
+		}
+
 		/* load additional style */
-		$this->modifyStyle('stylesheet', ['addLess' => ['styles/grafite.less']]);
+		$this->modifyStyle('stylesheet', [
+			'addLess' => ['styles/grafite.less'],
+			'addLessVariables' => $newLessVariables,
+		]);
 
 		/* load additional js */
 		$this->addScript('grafite', 'js/main.js');

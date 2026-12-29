@@ -19,3 +19,9 @@ msgstr "Questo è un tema figlio del tema di default ed è sviluppato da Alma Di
 
 msgid "plugins.themes.grafite.backToTop"
 msgstr "Torna in alto"
+
+msgid "plugins.themes.grafite.option.mainFontSize.label"
+msgstr "Dimensione di base del font"
+
+msgid "plugins.themes.grafite.option.mainFontSize.description"
+msgstr "Modificare questo parametro se la dimensione del font utilizzato è maggiore o minore di quanto desiderato."
