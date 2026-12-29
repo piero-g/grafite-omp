@@ -26,14 +26,32 @@ msgstr "Base Font Size"
 msgid "plugins.themes.grafite.option.mainFontSize.description"
 msgstr "Adjust this parameter if the font size of your selected font is bigger or smaller than desired."
 
+msgid "plugins.themes.grafite.option.baseColour.label"
+msgstr "Header color"
+
+msgid "plugins.themes.grafite.option.baseColour.description"
+msgstr "Choose a color for the header."
+
 msgid "plugins.themes.grafite.option.primaryColour.label"
-msgstr "Primary color"
+msgstr "Link color"
 
 msgid "plugins.themes.grafite.option.primaryColour.description"
 msgstr "This color will be used for all links, please ensure a contrast ratio of at least 4.5:1 with the background (WCAG AA)."
+
+msgid "plugins.themes.grafite.option.useAdditonalColours.label"
+msgstr "Additional custom colors"
+
+msgid "plugins.themes.grafite.option.useAdditonalColours.description"
+msgstr "Enable this option if you wish to customize the hover link color and the headings colour."
 
 msgid "plugins.themes.grafite.option.headingColour.label"
 msgstr "Headings color"
 
 msgid "plugins.themes.grafite.option.headingColour.description"
 msgstr "This color will be used for headings, except for those in the sidebars; please ensure a contrast ratio of at least 4.5:1 with the background (WCAG AA)."
+
+msgid "plugins.themes.grafite.option.primaryLiftColour.label"
+msgstr "Link hover color"
+
+msgid "plugins.themes.grafite.option.primaryLiftColour.description"
+msgstr "Ensure a contrast ratio with the background of at least 4.5:1 (WCAG AA) and avoid using the same color as the links."

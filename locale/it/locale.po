@@ -26,14 +26,32 @@ msgstr "Dimensione di base del font"
 msgid "plugins.themes.grafite.option.mainFontSize.description"
 msgstr "Modificare questo parametro se la dimensione del font utilizzato è maggiore o minore di quanto desiderato."
 
+msgid "plugins.themes.grafite.option.baseColour.label"
+msgstr "Colore della testata"
+
+msgid "plugins.themes.grafite.option.baseColour.description"
+msgstr "Scegli un colore per la testata."
+
 msgid "plugins.themes.grafite.option.primaryColour.label"
-msgstr "Colore primario"
+msgstr "Colore dei collegamenti"
 
 msgid "plugins.themes.grafite.option.primaryColour.description"
 msgstr "Questo colore sarà utilizzato per tutti i collegamenti, garantire un contrasto con lo sfondo di almeno 4,5:1 (WCAG AA)."
+
+msgid "plugins.themes.grafite.option.useAdditonalColours.label"
+msgstr "Altri colori personalizzati"
+
+msgid "plugins.themes.grafite.option.useAdditonalColours.description"
+msgstr "Attivare l'opzione se si desidera personalizzare il colore dei link al passaggio del mouse e il colore delle intestazioni."
 
 msgid "plugins.themes.grafite.option.headingColour.label"
 msgstr "Colore delle intestazioni"
 
 msgid "plugins.themes.grafite.option.headingColour.description"
 msgstr "Questo colore sarà utilizzato per i titoli eccetto quelli delle barre laterali, garantire un contrasto con lo sfondo di almeno 4,5:1 (WCAG AA)."
+
+msgid "plugins.themes.grafite.option.primaryLiftColour.label"
+msgstr "Colore dei link al passaggio del mouse (hover)"
+
+msgid "plugins.themes.grafite.option.primaryLiftColour.description"
+msgstr "Garantire un contrasto con lo sfondo di almeno 4,5:1 (WCAG AA) ed evitare di utilizzare lo stesso colore dei link."

@@ -15,6 +15,14 @@ namespace APP\plugins\themes\grafite;
 use PKP\plugins\ThemePlugin;
 
 class GrafiteThemePlugin extends ThemePlugin {
+
+	// default values: must match the values used by the parent theme and grafite.less
+	private const DEFAULT_BASE_COLOUR = '#1E6292';
+	private const DEFAULT_PRIMARY_COLOUR = '#006798';
+	private const DEFAULT_PRIMARY_LIFT_COLOUR = '#008acb';
+	private const DEFAULT_HEADING_COLOUR = '#212121';
+	private const DEFAULT_FONT_SIZE = '14px';
+
 	/**
 	 * Initialize the theme's styles, scripts and hooks. This is only run for
 	 * the currently active theme.
@@ -24,19 +32,47 @@ class GrafiteThemePlugin extends ThemePlugin {
 	public function init() {
 		$this->setParent('defaultthemeplugin');
 
+		// Re-register the header colour to relabel it and group it with the other colours
+		$this->removeOption('baseColour');
+		$this->addOption('baseColour', 'FieldColor', [
+			'label' => __('plugins.themes.grafite.option.baseColour.label'),
+			'description' => __('plugins.themes.default.option.baseColour.description'),
+			'default' => self::DEFAULT_BASE_COLOUR,
+		]);
+
 		/* load additional options */
 		// edit primary color
 		$this->addOption('primaryColour', 'FieldColor', [
 			'label' => __('plugins.themes.grafite.option.primaryColour.label'),
 			'description' => __('plugins.themes.grafite.option.primaryColour.description'),
-			'default' => '#006798',
+			'default' => self::DEFAULT_PRIMARY_COLOUR,
 		]);
 
-		// add headings color
+		// optional additional colors (primary-lift + heading)
+		$this->addOption('useAdditonalColours', 'FieldOptions', [
+			'label' => __('plugins.themes.grafite.option.useAdditonalColours.label'),
+			'options' => [
+					[
+							'value' => true,
+							'label' => __('plugins.themes.grafite.option.useAdditonalColours.description'),
+					],
+			],
+			'default' => false,
+		]);
+		// set primary-lift
+		$this->addOption('primaryLiftColour', 'FieldColor', [
+			'label' => __('plugins.themes.grafite.option.primaryLiftColour.label'),
+			'description' => __('plugins.themes.grafite.option.primaryLiftColour.description'),
+			'default' => self::DEFAULT_PRIMARY_LIFT_COLOUR,
+			'showWhen' => 'useAdditonalColours',
+		]);
+
+		// add heading color
 		$this->addOption('headingColour', 'FieldColor', [
 			'label' => __('plugins.themes.grafite.option.headingColour.label'),
 			'description' => __('plugins.themes.grafite.option.headingColour.description'),
-			'default' => '#212121',
+			'default' => self::DEFAULT_HEADING_COLOUR,
+			'showWhen' => 'useAdditonalColours',
 		]);
 
 		// edit main Font Size
@@ -73,7 +109,7 @@ class GrafiteThemePlugin extends ThemePlugin {
 					'label' => '18 pixel',
 				],
 			],
-			'default' => '14px',
+			'default' => self::DEFAULT_FONT_SIZE,
 		]);
 
 		/* add new variables from options */
@@ -84,14 +120,23 @@ class GrafiteThemePlugin extends ThemePlugin {
 		}
 
 		// Update colour based on theme option
-		if (($primaryColour = $this->getOption('primaryColour')) !== '#006798') {
-				if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $primaryColour)) $primaryColour = '#006798'; // pkp/pkp-lib#11974
-				$newLessVariables[] .= "\n@primary:" . $primaryColour . ";";
+		// Validate colours to prevent Less injection (pkp/pkp-lib#11974)
+		if (($primaryColour = $this->getOption('primaryColour')) !== self::DEFAULT_PRIMARY_COLOUR) {
+			if (!preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/iD', $primaryColour)) $primaryColour = self::DEFAULT_PRIMARY_COLOUR;
+			$newLessVariables .= "\n@primary: " . $primaryColour . ";";
 		}
 
-		if (($headingColour = $this->getOption('headingColour')) !== '#212121') {
-				if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', $headingColour)) $headingColour = '#212121'; // pkp/pkp-lib#11974
-				$newLessVariables[] .= "\n@heading-color:" . $headingColour . ";";
+		// Always pass the custom hover colour, even when it equals the default
+		if ($this->getOption('useAdditonalColours')) {
+			if (($primaryLift = $this->getOption('primaryLiftColour')) !== self::DEFAULT_PRIMARY_LIFT_COLOUR) {
+				if (!preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/iD', $primaryLift)) $primaryLift = self::DEFAULT_PRIMARY_LIFT_COLOUR;
+			}
+			$newLessVariables .= "\n@primary-lift: " . $primaryLift . ";";
+
+			if (($headingColour = $this->getOption('headingColour')) !== self::DEFAULT_HEADING_COLOUR) {
+				if (!preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/iD', $headingColour)) $headingColour = self::DEFAULT_HEADING_COLOUR;
+			}
+			$newLessVariables .= "\n@heading-color: " . $headingColour . ";";
 		}
 
 		/* load additional style */
