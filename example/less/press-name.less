@@ -1,0 +1,32 @@
+// press customizations
+// Main Settings
+@press-name:        "Name"; // please avoid special characters
+@subversion:        "1"; // a subversion number if you need to keep track of changes
+
+// SERIES LIST (series_id hex, ...)
+@series:
+  1 #94368b,
+  2 #98ca90;
+
+
+//
+// Custom Rules (they will appear at the bottom of the CSS)
+//
+.customizations() {
+  // last navbar link as external
+  .pkp_navigation_primary > li:last-of-type a::after {
+    content: "\f08e";
+    display: inline;
+    font-family: FontAwesome;
+    padding-left: 5px;
+  }
+
+  // HIDE STUFF
+  // submission checklist
+  .pkp_page_about.pkp_op_submissions .submission_checklist,
+  .pkp_page_about.pkp_op_submissions .cmp_notification,
+  // technical contact
+  .page_contact .contact.support {
+    display: none;
+  }
+}
