@@ -36,7 +36,7 @@ class GrafiteThemePlugin extends ThemePlugin {
 		$this->removeOption('baseColour');
 		$this->addOption('baseColour', 'FieldColor', [
 			'label' => __('plugins.themes.grafite.option.baseColour.label'),
-			'description' => __('plugins.themes.default.option.baseColour.description'),
+			'description' => __('plugins.themes.grafite.option.baseColour.description'),
 			'default' => self::DEFAULT_BASE_COLOUR,
 		]);
 
@@ -120,7 +120,23 @@ class GrafiteThemePlugin extends ThemePlugin {
 		}
 
 		// Update colour based on theme option
-		// Validate colours to prevent Less injection (pkp/pkp-lib#11974)
+		// to override DefaultThemePlugin.php
+		$baseColour = $this->getOption('baseColour');
+		if (!preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/iD', $baseColour)) $baseColour = self::DEFAULT_BASE_COLOUR; // pkp/pkp-lib#11974
+
+		$newLessVariables .= "\n@bg-base:" . $baseColour . ";";
+		
+		// we need to deal with both cases
+		if ($this->isColourDark($baseColour)) {
+			// Dark header: light text and border
+			$newLessVariables .= "\n@text-bg-base:#fff;";
+			$newLessVariables .= "\n@bg-base-border-color:rgba(255,255,255,0.1);";
+		} else {
+			// Light header: dark text and border
+			$newLessVariables .= "\n@text-bg-base:rgba(0,0,0,0.84);";
+			$newLessVariables .= "\n@bg-base-border-color:rgba(0,0,0,0.2);";
+		}
+
 		if (($primaryColour = $this->getOption('primaryColour')) !== self::DEFAULT_PRIMARY_COLOUR) {
 			if (!preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/iD', $primaryColour)) $primaryColour = self::DEFAULT_PRIMARY_COLOUR;
 			$newLessVariables .= "\n@primary: " . $primaryColour . ";";
